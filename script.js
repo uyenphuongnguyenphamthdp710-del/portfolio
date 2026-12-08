@@ -45,12 +45,7 @@
       meta_ftu: 'Đại học Ngoại thương (2025–2029)',
       meta_focus: 'TRỌNG TÂM',
       meta_focus_val: 'eWOM NLP · Dự báo ML · Chiến lược',
-      portrait_hint: 'Chưa có tệp assets/portrait.jpg',
-      portrait_upload: 'Chọn ảnh của bạn',
-      waiting_snap: 'Bấm chụp trên máy ảnh để rửa ảnh',
       zoom_hint: '🔍 Phóng to',
-      zoom_no_photo: 'Chưa có ảnh chân dung. Chọn ảnh từ máy để xem phóng to:',
-      swap_photo: 'Đổi ảnh khác',
 
       fan_kicker: 'MỤC LỤC TRỰC QUAN · 4 FILM DECK',
       fan_heading: 'Khám phá hồ sơ qua 4 cuộn phim 35mm',
@@ -142,7 +137,6 @@
       open_action: 'Mở hồ sơ ↗',
       rewind_roll: 'Tua lại đầu trang',
       toast_copied: 'Đã sao chép vào khay nhớ tạm',
-      toast_photo: 'Đã đưa ảnh vào khung slide',
     },
 
     en: {
@@ -156,12 +150,7 @@
       meta_ftu: 'Foreign Trade University (2025–2029)',
       meta_focus: 'FOCUS',
       meta_focus_val: 'eWOM NLP · ML Prediction · Strategy',
-      portrait_hint: 'No assets/portrait.jpg yet',
-      portrait_upload: 'Choose your photo',
-      waiting_snap: 'Click shutter on camera to reveal photo',
       zoom_hint: '🔍 Zoom in',
-      zoom_no_photo: 'No portrait image loaded yet. Pick an image to zoom in:',
-      swap_photo: 'Change photo',
 
       fan_kicker: 'VISUAL INDEX · 4 FILM DECK',
       fan_heading: 'Explore the portfolio across 4 35mm rolls',
@@ -247,7 +236,6 @@
       open_action: 'Open profile ↗',
       rewind_roll: 'Back to top',
       toast_copied: 'Copied to clipboard',
-      toast_photo: 'Portrait loaded into slide mount',
     },
   };
 
@@ -780,7 +768,7 @@
   const exposureShimmer = document.getElementById('exposure-shimmer');
 
   let mjuOpen = false;
-  let mjuFrameCount = 0;
+  let mjuFrameCount = 1;
   const slideMount = document.getElementById('slide-mount');
 
   function setMjuOpen(open) {
@@ -956,31 +944,20 @@
   });
 
   // ------------------------------------------------------------------------
-  // 9. Portrait Slide Detection, Local Storage Persistence & Zoom Lightbox
+  // 9. Fixed Portrait Slide (avatar.jpg) & Zoom Lightbox
   // ------------------------------------------------------------------------
+  const PORTRAIT_SRC = 'avatar.jpg';
   const portraitImg = document.getElementById('portrait-img');
-  const slideAperture = portraitImg?.closest('.slide-aperture');
-  const portraitUpload = document.getElementById('portrait-upload');
   const photoZoomModal = document.getElementById('photo-zoom-modal');
   const zoomClose = document.getElementById('zoom-close');
   const zoomImg = document.getElementById('zoom-img');
-  const zoomFrameContainer = zoomImg?.closest('.photo-zoom-frame');
   const zoomFrameLabel = document.getElementById('zoom-frame-label');
-
-  function syncZoomPreview(hasPhoto) {
-    if (!zoomImg || !zoomFrameContainer || !portraitImg) return;
-    if (hasPhoto && portraitImg.src) {
-      zoomImg.src = portraitImg.src;
-      zoomFrameContainer.classList.add('has-photo');
-    } else {
-      zoomFrameContainer.classList.remove('has-photo');
-    }
-  }
 
   function openPhotoZoom() {
     if (!photoZoomModal) return;
-    const hasPhoto = slideAperture?.classList.contains('has-photo');
-    syncZoomPreview(hasPhoto);
+    if (zoomImg) {
+      zoomImg.src = portraitImg?.getAttribute('src') || PORTRAIT_SRC;
+    }
     if (zoomFrameLabel && printFrameNum) {
       zoomFrameLabel.textContent = `OLYMPUS μ[mju:]-II · ${printFrameNum.textContent}`;
     }
@@ -997,66 +974,12 @@
     lenis?.start();
   }
 
-  if (portraitImg && slideAperture) {
-    const savedPhoto = localStorage.getItem('up_portrait_dataurl');
-    if (savedPhoto) {
-      portraitImg.src = savedPhoto;
-    }
-
-    portraitImg.addEventListener('load', () => {
-      if (portraitImg.naturalWidth > 0) {
-        slideAperture.classList.add('has-photo');
-        syncZoomPreview(true);
-      }
-    });
-    portraitImg.addEventListener('error', () => {
-      slideAperture.classList.remove('has-photo');
-      syncZoomPreview(false);
-    });
-    if (portraitImg.complete && portraitImg.naturalWidth > 0) {
-      slideAperture.classList.add('has-photo');
-      syncZoomPreview(true);
-    }
-  }
-
-  portraitUpload?.addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file || !portraitImg || !slideAperture) return;
-    const reader = new FileReader();
-    reader.onload = (ev) => {
-      if (typeof ev.target?.result === 'string') {
-        portraitImg.src = ev.target.result;
-        slideAperture.classList.add('has-photo');
-        if (slideMount) slideMount.setAttribute('data-captured', 'true');
-        try {
-          localStorage.setItem('up_portrait_dataurl', ev.target.result);
-        } catch {
-          // Ignore quota error for very large images
-        }
-        syncZoomPreview(true);
-        showToast(I18N[currentLang].toast_photo);
-      }
-    };
-    reader.readAsDataURL(file);
-  });
-
-  // Prevent clicking upload label inside frame from opening zoom modal
-  document.querySelectorAll('label[for="portrait-upload"], #portrait-upload').forEach((el) => {
-    el.addEventListener('click', (e) => e.stopPropagation());
-  });
-
-  slideMount?.addEventListener('click', () => {
-    if (slideMount.getAttribute('data-captured') !== 'true') {
-      triggerMjuSnap();
-      return;
-    }
-    openPhotoZoom();
-  });
+  slideMount?.addEventListener('click', openPhotoZoom);
 
   slideMount?.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
-      slideMount.click();
+      openPhotoZoom();
     }
   });
 
@@ -1526,44 +1449,98 @@
     }
 
     // 11C. Custom Lagging Cursor & Magnetic Buttons (Desktop Fine Pointer)
-    if (isFinePointer && !prefersReducedMotion && !isMobileViewport) {
+    const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const coarsePointerQuery = window.matchMedia('(pointer: coarse)');
+    const anyCoarsePointerQuery = window.matchMedia('(any-pointer: coarse)');
+    const desktopViewportQuery = window.matchMedia('(min-width: 901px)');
+    const hasTouchHardware =
+      'ontouchstart' in window ||
+      (typeof navigator.maxTouchPoints === 'number' && navigator.maxTouchPoints > 0);
+
+    const canUseCustomCursor = () =>
+      finePointerQuery.matches &&
+      !coarsePointerQuery.matches &&
+      !anyCoarsePointerQuery.matches &&
+      desktopViewportQuery.matches &&
+      !prefersReducedMotion &&
+      !hasTouchHardware;
+
+    if (canUseCustomCursor()) {
       const cursorWrap = document.getElementById('custom-cursor');
       const cursorDot = document.getElementById('cursor-dot');
       const cursorRing = document.getElementById('cursor-ring');
       const cursorLabel = document.getElementById('cursor-label');
 
-      if (cursorWrap && cursorDot && cursorRing) {
-        document.documentElement.classList.add('has-custom-cursor');
-
+      if (cursorWrap && cursorDot && cursorRing && typeof window.requestAnimationFrame === 'function') {
         let mouseX = window.innerWidth / 2;
         let mouseY = window.innerHeight / 2;
         let ringX = mouseX;
         let ringY = mouseY;
         let lastTime = performance.now();
         let cursorRaf = null;
+        let cursorPermanentlyBlocked = false;
+
+        const disableCustomCursor = (permanent = false) => {
+          document.documentElement.classList.remove('has-custom-cursor');
+          cursorWrap.classList.remove('is-visible', 'is-hovering', 'is-inspect', 'is-pressed');
+          if (cursorRaf) {
+            cancelAnimationFrame(cursorRaf);
+            cursorRaf = null;
+          }
+          if (permanent) {
+            cursorPermanentlyBlocked = true;
+          }
+        };
+
+        const verifyCursorRendered = () => {
+          try {
+            if (!canUseCustomCursor() || cursorPermanentlyBlocked) return false;
+            if (!cursorWrap.isConnected || !cursorDot.isConnected || !cursorRing.isConnected) return false;
+            const wrapStyle = window.getComputedStyle(cursorWrap);
+            const dotStyle = window.getComputedStyle(cursorDot);
+            if (
+              wrapStyle.display === 'none' ||
+              wrapStyle.visibility === 'hidden' ||
+              wrapStyle.position !== 'fixed' ||
+              wrapStyle.pointerEvents !== 'none' ||
+              dotStyle.display === 'none'
+            ) {
+              return false;
+            }
+            const dotRect = cursorDot.getBoundingClientRect();
+            const ringRect = cursorRing.getBoundingClientRect();
+            return dotRect.width > 0 && dotRect.height > 0 && ringRect.width > 0 && ringRect.height > 0;
+          } catch {
+            return false;
+          }
+        };
 
         const renderCursor = (now) => {
-          const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
-          lastTime = now;
-          // Frame-rate independent snappy follow so the ring feels fluid at normal cursor speed
-          const follow = 1 - Math.exp(-24 * dt);
+          try {
+            const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+            lastTime = now;
+            // Frame-rate independent snappy follow so the ring feels fluid at normal cursor speed
+            const follow = 1 - Math.exp(-24 * dt);
 
-          ringX += (mouseX - ringX) * follow;
-          ringY += (mouseY - ringY) * follow;
+            ringX += (mouseX - ringX) * follow;
+            ringY += (mouseY - ringY) * follow;
 
-          cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-
-          const settled =
-            Math.abs(mouseX - ringX) < 0.2 &&
-            Math.abs(mouseY - ringY) < 0.2;
-
-          if (!settled) {
-            cursorRaf = requestAnimationFrame(renderCursor);
-          } else {
-            ringX = mouseX;
-            ringY = mouseY;
             cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
-            cursorRaf = null;
+
+            const settled =
+              Math.abs(mouseX - ringX) < 0.2 &&
+              Math.abs(mouseY - ringY) < 0.2;
+
+            if (!settled) {
+              cursorRaf = requestAnimationFrame(renderCursor);
+            } else {
+              ringX = mouseX;
+              ringY = mouseY;
+              cursorRing.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+              cursorRaf = null;
+            }
+          } catch {
+            disableCustomCursor(true);
           }
         };
 
@@ -1574,34 +1551,91 @@
           }
         };
 
-        window.addEventListener(
-          'mousemove',
-          (e) => {
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            // Dot tracks 1:1 immediately with zero input lag
-            cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-            if (!cursorWrap.classList.contains('is-visible')) {
-              ringX = mouseX;
-              ringY = mouseY;
-              cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
-              cursorWrap.classList.add('is-visible');
-            }
-            wakeCursor();
-          },
-          { passive: true }
-        );
+        const handleMouseMove = (e) => {
+          if (cursorPermanentlyBlocked) return;
+          if (e.pointerType && e.pointerType !== 'mouse') {
+            disableCustomCursor(true);
+            return;
+          }
+          if (!canUseCustomCursor()) {
+            disableCustomCursor(false);
+            return;
+          }
 
-        document.addEventListener('mouseleave', () => {
-          cursorWrap.classList.remove('is-visible', 'is-hovering', 'is-inspect');
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+          // Dot tracks 1:1 immediately with zero input lag
+          cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+          if (!document.documentElement.classList.contains('has-custom-cursor')) {
+            ringX = mouseX;
+            ringY = mouseY;
+            cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+            if (!verifyCursorRendered()) {
+              disableCustomCursor(true);
+              return;
+            }
+            document.documentElement.classList.add('has-custom-cursor');
+            cursorWrap.classList.add('is-visible');
+          } else if (!cursorWrap.classList.contains('is-visible')) {
+            cursorWrap.classList.add('is-visible');
+          }
+
+          wakeCursor();
+        };
+
+        if (window.PointerEvent) {
+          window.addEventListener('pointermove', handleMouseMove, { passive: true });
+          window.addEventListener(
+            'pointerdown',
+            (e) => {
+              if (e.pointerType && e.pointerType !== 'mouse') {
+                disableCustomCursor(true);
+              } else if (document.documentElement.classList.contains('has-custom-cursor')) {
+                cursorWrap.classList.add('is-pressed');
+              }
+            },
+            { passive: true }
+          );
+          window.addEventListener(
+            'pointerup',
+            () => cursorWrap.classList.remove('is-pressed'),
+            { passive: true }
+          );
+        } else {
+          window.addEventListener('mousemove', handleMouseMove, { passive: true });
+          window.addEventListener('mousedown', () => {
+            if (document.documentElement.classList.contains('has-custom-cursor')) {
+              cursorWrap.classList.add('is-pressed');
+            }
+          });
+          window.addEventListener('mouseup', () => cursorWrap.classList.remove('is-pressed'));
+        }
+
+        // Immediately restore native OS cursor if any touch input occurs
+        window.addEventListener('touchstart', () => disableCustomCursor(true), { passive: true });
+
+        // Restore native OS cursor when leaving window or switching tabs/apps
+        document.addEventListener('mouseleave', () => disableCustomCursor(false));
+        window.addEventListener('blur', () => disableCustomCursor(false));
+        document.addEventListener('visibilitychange', () => {
+          if (document.hidden) disableCustomCursor(false);
         });
-        window.addEventListener('mousedown', () => cursorWrap.classList.add('is-pressed'));
-        window.addEventListener('mouseup', () => cursorWrap.classList.remove('is-pressed'));
+
+        // Re-evaluate if viewport or pointer capabilities change dynamically
+        const syncCapabilities = () => {
+          if (!canUseCustomCursor()) disableCustomCursor(false);
+        };
+        finePointerQuery.addEventListener?.('change', syncCapabilities);
+        coarsePointerQuery.addEventListener?.('change', syncCapabilities);
+        anyCoarsePointerQuery.addEventListener?.('change', syncCapabilities);
+        desktopViewportQuery.addEventListener?.('change', syncCapabilities);
 
         const interactiveSelector =
           'a, button, [role="button"], label, .fan-card, .canister-card, .negative-card, .slide-row, .gear-card, .channel-box, .meta-item';
 
         document.addEventListener('mouseover', (e) => {
+          if (!document.documentElement.classList.contains('has-custom-cursor')) return;
           const target = e.target.closest(interactiveSelector);
           if (!target) return;
 
@@ -1616,9 +1650,8 @@
           } else if (target.matches('#slide-mount')) {
             cursorWrap.classList.add('is-inspect');
             cursorWrap.classList.remove('is-hovering');
-            const captured = target.getAttribute('data-captured') === 'true';
             if (cursorLabel) {
-              cursorLabel.textContent = captured ? 'ZOOM' : currentLang === 'vi' ? 'CHỤP' : 'SNAP';
+              cursorLabel.textContent = 'ZOOM';
             }
           } else if (target.matches('#mju-shutter-top')) {
             cursorWrap.classList.add('is-inspect');

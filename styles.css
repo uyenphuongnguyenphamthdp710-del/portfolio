@@ -67,10 +67,12 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Custom Lagging Cursor (Desktop Fine Pointer) */
-html.has-custom-cursor,
-html.has-custom-cursor * {
-  cursor: none !important;
+/* Custom Lagging Cursor (Desktop Fine Pointer Only, Activated by JS) */
+@media (hover: hover) and (pointer: fine) and (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+  html.has-custom-cursor,
+  html.has-custom-cursor * {
+    cursor: none !important;
+  }
 }
 
 .custom-cursor {
@@ -1214,54 +1216,11 @@ html.has-gsap .title-name-glow {
   cursor: pointer;
 }
 
-.slide-mount.mju-print-card[data-captured="false"] .portrait-img,
-.slide-mount.mju-print-card[data-captured="false"] .portrait-fallback {
-  opacity: 0;
-  transform: scale(1.04);
-  filter: blur(8px);
-}
-
-.slide-mount.mju-print-card[data-captured="true"] .portrait-img,
-.slide-mount.mju-print-card[data-captured="true"] .portrait-fallback {
+.slide-mount.mju-print-card .portrait-img {
   opacity: 1;
   transform: scale(1);
   filter: blur(0);
   transition: opacity 0.85s var(--ease-develop), transform 0.85s var(--ease-develop), filter 0.9s var(--ease-develop);
-}
-
-.unexposed-film-state {
-  position: absolute;
-  inset: 0;
-  z-index: 4;
-  background: linear-gradient(155deg, #f3e6dd 0%, #ead7d0 100%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  padding: 1rem;
-  text-align: center;
-  color: #7d6156;
-  transition: opacity 0.6s var(--ease-develop), visibility 0.6s ease;
-}
-
-.slide-mount.mju-print-card[data-captured="true"] .unexposed-film-state {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.unexposed-icon {
-  font-size: 1.8rem;
-  color: #c77b62;
-  animation: led-breath 2.6s ease-in-out infinite;
-}
-
-.unexposed-text {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  line-height: 1.45;
 }
 
 .zoom-badge {
@@ -1282,7 +1241,7 @@ html.has-gsap .title-name-glow {
   pointer-events: none;
 }
 
-.slide-mount.mju-print-card[data-captured="true"]:hover .zoom-badge {
+.slide-mount.mju-print-card:hover .zoom-badge {
   opacity: 1;
   transform: translateY(0);
 }
@@ -1382,44 +1341,7 @@ html.has-gsap .title-name-glow {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  display: none;
-}
-
-.slide-aperture.has-photo .portrait-img { display: block; }
-.slide-aperture.has-photo .portrait-fallback { display: none; }
-
-.portrait-fallback {
-  color: #8b685e;
-  text-align: center;
-  padding: 0.75rem 0.65rem 1.35rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.fallback-caption {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 0.66rem;
-  line-height: 1.3;
-}
-
-.upload-pill {
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  white-space: nowrap;
-  color: #6b4e44;
-  background: rgba(255, 255, 255, 0.78);
-  border: 1px solid rgba(139, 104, 94, 0.28);
-  padding: 0.28rem 0.66rem;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background-color 0.25s ease;
-}
-
-.upload-pill:hover {
-  background: #fff;
+  display: block;
 }
 
 .film-date-imprint {
@@ -2901,44 +2823,12 @@ html.has-gsap .title-name-glow {
   justify-content: center;
 }
 
-.photo-zoom-frame:not(.has-photo) {
-  aspect-ratio: 4 / 4.6;
-}
-
 .photo-zoom-frame img {
   width: 100%;
   height: auto;
   max-height: 75vh;
   object-fit: contain;
-  display: none;
-}
-
-.photo-zoom-frame.has-photo img {
   display: block;
-}
-
-.photo-zoom-frame.has-photo .zoom-fallback-view {
-  display: none;
-}
-
-.zoom-fallback-view {
-  padding: 1.5rem;
-  text-align: center;
-  color: var(--ink-soft);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.9rem;
-}
-
-.zoom-upload-btn {
-  cursor: pointer;
-}
-
-.zoom-swap-link {
-  color: #b4785d;
-  cursor: pointer;
-  text-decoration: underline;
 }
 
 .film-toast {
@@ -3146,13 +3036,9 @@ html.has-gsap .title-name-glow {
   .hero-quick-meta { grid-template-columns: 1fr; }
 }
 
-@media (hover: none), (pointer: coarse), (max-width: 900px) {
+@media (hover: none), (pointer: coarse), (any-pointer: coarse), (max-width: 900px) {
   .custom-cursor {
     display: none !important;
-  }
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: auto !important;
   }
 }
 

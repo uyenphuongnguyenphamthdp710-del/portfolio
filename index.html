@@ -233,39 +233,19 @@
             </div>
 
             <!-- Freshly Developed Pastel Portrait Print -->
-            <div class="slide-mount mju-print-card" id="slide-mount" data-captured="false" tabindex="0" role="button" aria-label="Phóng to khung ảnh chân dung">
+            <div class="slide-mount mju-print-card" id="slide-mount" data-captured="true" tabindex="0" role="button" aria-label="Phóng to khung ảnh chân dung">
               <div class="slide-header">
                 <span class="slide-brand">μ[mju:]-II PRINT</span>
-                <span class="slide-num" id="print-frame-num">READY</span>
+                <span class="slide-num" id="print-frame-num">FRAME 01</span>
               </div>
 
-              <div class="slide-aperture">
-                <!-- Waiting for shutter snap overlay -->
-                <div class="unexposed-film-state" id="unexposed-state">
-                  <span class="unexposed-icon" aria-hidden="true">◎</span>
-                  <p class="unexposed-text" data-i18n="waiting_snap">Bấm chụp trên máy ảnh để rửa ảnh</p>
-                </div>
-
+              <div class="slide-aperture has-photo">
                 <img
-                  src="assets/portrait.jpg"
+                  src="avatar.jpg"
                   alt="Chân dung Nguyễn Phạm Uyên Phương"
                   class="portrait-img"
                   id="portrait-img"
                 />
-                <div class="portrait-fallback" id="portrait-fallback">
-                  <div class="lens-aperture-svg" aria-hidden="true">
-                    <svg viewBox="0 0 120 120" width="72" height="72" fill="none">
-                      <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" />
-                      <circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width="1.5" opacity="0.8" />
-                      <text x="60" y="66" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="currentColor">UP</text>
-                    </svg>
-                  </div>
-                  <p class="fallback-caption" data-i18n="portrait_hint">Chưa có tệp assets/portrait.jpg</p>
-                  <label class="upload-pill" for="portrait-upload" data-i18n="portrait_upload">
-                    Chọn ảnh của bạn
-                  </label>
-                  <input type="file" id="portrait-upload" accept="image/*" hidden />
-                </div>
                 <div class="exposure-shimmer" id="exposure-shimmer" aria-hidden="true"></div>
                 <span class="zoom-badge" aria-hidden="true" data-i18n="zoom_hint">🔍 Phóng to</span>
                 <span class="film-date-imprint" aria-hidden="true">'26 06</span>
@@ -1018,17 +998,13 @@
         <span class="mono-tag" id="zoom-frame-label">OLYMPUS μ[mju:]-II · FRAME 01</span>
         <button type="button" class="loupe-close" id="zoom-close" aria-label="Đóng ảnh phóng to">✕</button>
       </div>
-      <div class="photo-zoom-frame">
-        <img id="zoom-img" alt="Ảnh chân dung phóng to của Nguyễn Phạm Uyên Phương" />
-        <div class="zoom-fallback-view" id="zoom-fallback-view">
-          <p data-i18n="zoom_no_photo">Chưa có ảnh chân dung. Chọn ảnh từ máy để xem phóng to:</p>
-          <label class="btn-shutter zoom-upload-btn" for="portrait-upload" data-i18n="portrait_upload">Chọn ảnh của bạn</label>
-        </div>
+      <div class="photo-zoom-frame has-photo">
+        <img src="avatar.jpg" id="zoom-img" alt="Ảnh chân dung phóng to của Nguyễn Phạm Uyên Phương" />
         <span class="film-date-imprint zoom-date" aria-hidden="true">'26 06</span>
       </div>
       <div class="photo-zoom-foot">
         <span>Nguyễn Phạm Uyên Phương · FTU</span>
-        <label class="zoom-swap-link" for="portrait-upload" data-i18n="swap_photo">Đổi ảnh khác</label>
+        <span class="mono-tag">35MM · PORTRAIT</span>
       </div>
     </div>
   </div>
