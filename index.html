@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="vi" data-lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nguyễn Phạm Uyên Phương — Pastel 35mm Film Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio trực tuyến của Nguyễn Phạm Uyên Phương theo chủ đề máy ảnh phim pastel nhẹ nhàng với 4 cuộn phim Kodak Gold 200, Ultramax 400, ColorPlus 200 và Fuji C400."
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Custom Lagging Cursor (Desktop Fine Pointer) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <span class="cursor-dot" id="cursor-dot"></span>
+    <span class="cursor-ring" id="cursor-ring">
+      <span class="cursor-label" id="cursor-label"></span>
+    </span>
+  </div>
+
+  <!-- Soft Pastel Background Washes & Gentle Film Grain -->
+  <div class="pastel-aura" aria-hidden="true">
+    <span class="aura-blob aura-gold"></span>
+    <span class="aura-blob aura-sky"></span>
+    <span class="aura-blob aura-mint"></span>
+  </div>
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Camera Top-Plate Navigation -->
+  <header class="camera-top-plate" id="top-plate">
+    <div class="top-plate-inner">
+      <a href="#hero" class="brand-stamp" aria-label="Về đầu trang">
+        <span class="rec-dot" aria-hidden="true"></span>
+        <span class="mono-tag">35MM PASTEL</span>
+        <span class="divider">/</span>
+        <span class="brand-name">UYÊN PHƯƠNG</span>
+      </a>
+
+      <nav class="plate-nav" aria-label="Điều hướng cuộn phim">
+        <button type="button" class="nav-film-btn is-active" data-select-film="gold">
+          <span class="nav-dot dot-gold"></span>
+          <span>Gold 200</span>
+        </button>
+        <button type="button" class="nav-film-btn" data-select-film="ultramax">
+          <span class="nav-dot dot-sky"></span>
+          <span>Ultramax 400</span>
+        </button>
+        <button type="button" class="nav-film-btn" data-select-film="colorplus">
+          <span class="nav-dot dot-peach"></span>
+          <span>ColorPlus 200</span>
+        </button>
+        <button type="button" class="nav-film-btn" data-select-film="fuji">
+          <span class="nav-dot dot-mint"></span>
+          <span>Fuji C400</span>
+        </button>
+      </nav>
+
+      <div class="camera-dials">
+        <div class="exposure-counter" title="Cuộn phim đang chọn">
+          <span class="dial-label">ROLL</span>
+          <span class="dial-value" id="roll-counter">01/04</span>
+        </div>
+
+        <button
+          type="button"
+          class="dial-btn"
+          id="lang-toggle"
+          aria-label="Chuyển đổi ngôn ngữ Việt / Anh"
+        >
+          <span class="dial-dot"></span>
+          <span id="lang-label">EN</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: Interactive Pastel Olympus mju Camera Opening -->
+    <section class="hero-viewfinder" id="hero">
+      <div class="viewfinder-shell mju-stage-shell">
+        <span class="vf-corner vf-tl" aria-hidden="true"></span>
+        <span class="vf-corner vf-tr" aria-hidden="true"></span>
+        <span class="vf-corner vf-bl" aria-hidden="true"></span>
+        <span class="vf-corner vf-br" aria-hidden="true"></span>
+
+        <!-- Dreamy floating pastel bokeh orbs -->
+        <div class="pastel-bokeh" aria-hidden="true">
+          <span class="bokeh-orb b1"></span>
+          <span class="bokeh-orb b2"></span>
+          <span class="bokeh-orb b3"></span>
+          <span class="bokeh-orb b4"></span>
+        </div>
+
+        <div class="vf-telemetry vf-top">
+          <span class="mono-chip" data-parallax="-14">OLYMPUS μ[mju:]-II · 35MM F/2.8</span>
+          <span class="mono-chip" data-parallax="10">ALL-WEATHER · QUARTZDATE</span>
+          <span class="mono-chip date-stamp" data-parallax="-18">'26 · 06</span>
+        </div>
+
+        <div class="hero-grid mju-hero-grid">
+          <!-- Left: Intro + Controls -->
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="shutter-pill">
+                <span class="pill-dot" aria-hidden="true"></span>
+                <span data-i18n="hero_eyebrow">KINH DOANH SỐ &amp; PHÂN TÍCH DỮ LIỆU</span>
+              </span>
+            </p>
+            <h1 class="hero-title">
+              <span class="kinetic-mask">
+                <span class="kinetic-line title-line-top">Nguyễn Phạm</span>
+              </span>
+              <span class="kinetic-mask kinetic-mask-italic">
+                <em class="kinetic-line title-name-glow">Uyên Phương</em>
+              </span>
+            </h1>
+            <div class="title-exposure-line" aria-hidden="true">
+              <span class="exposure-dot"></span>
+            </div>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+              Sinh viên Kinh doanh số tại Trường Đại học Ngoại thương (GPA 3.82/4.0), lưu giữ từng câu chuyện dữ liệu và chiến lược qua ống kính Olympus mju 35mm pastel.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#fanned-index" class="btn-shutter btn-link-film btn-magnetic" data-magnetic>
+                <span class="shutter-ring" aria-hidden="true"></span>
+                <span data-i18n="hero_cta_primary">Hồ sơ chi tiết</span>
+              </a>
+              <a href="#contact" class="btn-ghost btn-link-film btn-magnetic" data-magnetic data-i18n="hero_cta_secondary">
+                Thông tin liên hệ
+              </a>
+            </div>
+
+            <div class="hero-quick-meta">
+              <div class="meta-item">
+                <span class="meta-k" data-i18n="meta_institution">TRƯỜNG ĐẠI HỌC</span>
+                <span class="meta-v" data-i18n="meta_ftu">Đại học Ngoại thương (2025–2029)</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-k" data-i18n="meta_focus">TRỌNG TÂM</span>
+                <span class="meta-v" data-i18n="meta_focus_val">eWOM NLP · Dự báo ML · Chiến lược</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Olympus mju Camera + Portrait Print -->
+          <div class="mju-showcase">
+            <!-- Interactive Olympus mju-II Clamshell Camera -->
+            <div class="mju-camera-wrap" id="mju-camera-wrap">
+              <!-- Soft flash burst overlay -->
+              <div class="mju-flash-burst" id="mju-flash-burst" aria-hidden="true"></div>
+
+              <div class="mju-body" id="mju-camera" data-open="false">
+                <!-- Top Shoulder Shutter Button + LCD -->
+                <button
+                  type="button"
+                  class="mju-shutter-btn"
+                  id="mju-shutter-top"
+                  aria-label="Nhấn nút chụp trên máy ảnh Olympus mju"
+                  title="Bấm chụp"
+                ></button>
+
+                <div class="mju-top-lcd" aria-hidden="true">
+                  <span class="lcd-mode">AUTO</span>
+                  <span class="lcd-count" id="mju-lcd-count">01</span>
+                </div>
+
+                <!-- Flash Window & Viewfinder & AF Sensors -->
+                <div class="mju-upper-deck" aria-hidden="true">
+                  <div class="mju-flash-window" id="mju-flash-window">
+                    <div class="flash-ribs"></div>
+                  </div>
+                  <div class="mju-af-pair">
+                    <span class="af-eye"></span>
+                    <span class="af-eye"></span>
+                  </div>
+                  <div class="mju-vf-window">
+                    <span class="vf-glint"></span>
+                  </div>
+                  <span class="mju-led-dot" id="mju-led-dot" title="AF Ready"></span>
+                </div>
+
+                <!-- Engraved Olympus Branding -->
+                <div class="mju-brand-row" aria-hidden="true">
+                  <span class="mju-olympus">OLYMPUS</span>
+                  <span class="mju-badge">μ[mju:]-II</span>
+                  <span class="mju-allweather">ALL-WEATHER</span>
+                </div>
+
+                <!-- Telescoping 35mm f/2.8 Lens Assembly -->
+                <div class="mju-lens-bay">
+                  <div class="mju-lens-recess">
+                    <div class="mju-lens-barrel" id="mju-lens-barrel">
+                      <div class="lens-bezel">
+                        <span class="lens-spec-top">OLYMPUS LENS</span>
+                        <span class="lens-spec-bot">35mm 1:2.8</span>
+                      </div>
+                      <div class="lens-optic-glass">
+                        <span class="optic-rainbow"></span>
+                        <span class="optic-iris" id="mju-optic-iris"></span>
+                        <span class="optic-specular"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Iconic Sliding Clamshell Barrier Cover -->
+                <button
+                  type="button"
+                  class="mju-sliding-barrier"
+                  id="mju-barrier-handle"
+                  aria-label="Trượt nắp ống kính Olympus mju"
+                  title="Nhấn để trượt đóng/mở nắp ống kính"
+                >
+                  <span class="barrier-grip" aria-hidden="true"></span>
+                  <span class="barrier-logo" aria-hidden="true">OLYMPUS<br /><em>μ[mju:]</em></span>
+                  <span class="barrier-cue" aria-hidden="true">◀ SLIDE</span>
+                </button>
+              </div>
+
+              <span class="mju-caption mono-tag" data-i18n="mju_hint">
+                Nhấn nắp trượt hoặc nút chụp để trải nghiệm máy ảnh Olympus mju
+              </span>
+            </div>
+
+            <!-- Freshly Developed Pastel Portrait Print -->
+            <div class="slide-mount mju-print-card" id="slide-mount" data-captured="false" tabindex="0" role="button" aria-label="Phóng to khung ảnh chân dung">
+              <div class="slide-header">
+                <span class="slide-brand">μ[mju:]-II PRINT</span>
+                <span class="slide-num" id="print-frame-num">READY</span>
+              </div>
+
+              <div class="slide-aperture">
+                <!-- Waiting for shutter snap overlay -->
+                <div class="unexposed-film-state" id="unexposed-state">
+                  <span class="unexposed-icon" aria-hidden="true">◎</span>
+                  <p class="unexposed-text" data-i18n="waiting_snap">Bấm chụp trên máy ảnh để rửa ảnh</p>
+                </div>
+
+                <img
+                  src="assets/portrait.jpg"
+                  alt="Chân dung Nguyễn Phạm Uyên Phương"
+                  class="portrait-img"
+                  id="portrait-img"
+                />
+                <div class="portrait-fallback" id="portrait-fallback">
+                  <div class="lens-aperture-svg" aria-hidden="true">
+                    <svg viewBox="0 0 120 120" width="72" height="72" fill="none">
+                      <circle cx="60" cy="60" r="50" stroke="currentColor" stroke-width="1.3" stroke-dasharray="4 4" opacity="0.55" />
+                      <circle cx="60" cy="60" r="36" stroke="currentColor" stroke-width="1.5" opacity="0.8" />
+                      <text x="60" y="66" text-anchor="middle" font-family="Playfair Display, serif" font-size="22" font-style="italic" fill="currentColor">UP</text>
+                    </svg>
+                  </div>
+                  <p class="fallback-caption" data-i18n="portrait_hint">Chưa có tệp assets/portrait.jpg</p>
+                  <label class="upload-pill" for="portrait-upload" data-i18n="portrait_upload">
+                    Chọn ảnh của bạn
+                  </label>
+                  <input type="file" id="portrait-upload" accept="image/*" hidden />
+                </div>
+                <div class="exposure-shimmer" id="exposure-shimmer" aria-hidden="true"></div>
+                <span class="zoom-badge" aria-hidden="true" data-i18n="zoom_hint">🔍 Phóng to</span>
+                <span class="film-date-imprint" aria-hidden="true">'26 06</span>
+              </div>
+
+              <div class="slide-footer">
+                <span>HANOI · FTU</span>
+                <span class="slide-code">35MM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         FANNED CARD DECK: INTERACTIVE VISUAL INDEX (4 PASTEL FILM CARDS)
+         ==================================================================== -->
+    <section class="fanned-index-section" id="fanned-index" aria-label="Mục lục trực quan 4 cuộn phim">
+      <div class="section-container">
+        <div class="fanned-header">
+          <span class="mono-tag accent-tag" data-i18n="fan_kicker">MỤC LỤC TRỰC QUAN · 4 FILM DECK</span>
+          <h2 class="section-title kinetic-heading">
+            <span class="kinetic-mask">
+              <span class="kinetic-line" data-i18n="fan_heading">Khám phá hồ sơ qua 4 cuộn phim 35mm</span>
+            </span>
+          </h2>
+          <p class="fanned-sub" data-i18n="fan_sub">
+            Di chuột qua từng thẻ để xem nhanh trọng tâm, hoặc nhấn chọn để cuộn thẳng tới phần chi tiết bên dưới.
+          </p>
+        </div>
+
+        <div class="fan-deck" id="fanned-deck" role="navigation" aria-label="Chọn nhanh 4 chương hồ sơ">
+          <!-- ROLL 01: GOLD 200 -->
+          <button type="button" class="fan-card is-selected" data-film="gold" data-fan-index="0">
+            <div class="fan-card-top">
+              <div class="fan-top-row">
+                <span class="fan-roll-badge">ROLL 01</span>
+                <span class="fan-icon" aria-hidden="true">◎</span>
+              </div>
+              <span class="fan-stock">KODAK GOLD 200</span>
+              <h3 class="fan-title" data-i18n="fan_gold_title">Học vấn &amp; Nền tảng</h3>
+            </div>
+
+            <div class="fan-card-body" aria-hidden="true">
+              <div class="fan-film-frame">
+                <span class="fan-frame-code">EXP 01 · FTU</span>
+                <span class="fan-frame-metric">3.82</span>
+              </div>
+            </div>
+
+            <div class="fan-card-foot">
+              <p class="fan-summary" data-i18n="fan_gold_desc">
+                GPA 3.82/4.0 · Trường Kinh doanh và Sáng tạo Việt - Nhật (VJCBI).
+              </p>
+              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
+            </div>
+          </button>
+
+          <!-- ROLL 02: ULTRAMAX 400 -->
+          <button type="button" class="fan-card" data-film="ultramax" data-fan-index="1">
+            <div class="fan-card-top">
+              <div class="fan-top-row">
+                <span class="fan-roll-badge">ROLL 02</span>
+                <span class="fan-icon" aria-hidden="true">◈</span>
+              </div>
+              <span class="fan-stock">ULTRAMAX 400</span>
+              <h3 class="fan-title" data-i18n="fan_ultra_title">Nghiên cứu &amp; Dự án</h3>
+            </div>
+
+            <div class="fan-card-body" aria-hidden="true">
+              <div class="fan-film-frame">
+                <span class="fan-frame-code">EXP 02 · NLP &amp; ML</span>
+                <span class="fan-frame-metric">TOP 15</span>
+              </div>
+            </div>
+
+            <div class="fan-card-foot">
+              <p class="fan-summary" data-i18n="fan_ultra_desc">
+                eWOM PhoBERT · Dự báo giá thuê ML · Top 15 Future Business Analyst.
+              </p>
+              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
+            </div>
+          </button>
+
+          <!-- ROLL 03: COLORPLUS 200 -->
+          <button type="button" class="fan-card" data-film="colorplus" data-fan-index="2">
+            <div class="fan-card-top">
+              <div class="fan-top-row">
+                <span class="fan-roll-badge">ROLL 03</span>
+                <span class="fan-icon" aria-hidden="true">✦</span>
+              </div>
+              <span class="fan-stock">COLORPLUS 200</span>
+              <h3 class="fan-title" data-i18n="fan_cp_title">Hoạt động &amp; Lãnh đạo</h3>
+            </div>
+
+            <div class="fan-card-body" aria-hidden="true">
+              <div class="fan-film-frame">
+                <span class="fan-frame-code">EXP 03 · IMPACT</span>
+                <span class="fan-frame-metric">1,000+</span>
+              </div>
+            </div>
+
+            <div class="fan-card-foot">
+              <p class="fan-summary" data-i18n="fan_cp_desc">
+                Ban Đối ngoại YRC FTU · Co-Founder CNH Next Gen (50 thành viên).
+              </p>
+              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
+            </div>
+          </button>
+
+          <!-- ROLL 04: FUJI C400 -->
+          <button type="button" class="fan-card" data-film="fuji" data-fan-index="3">
+            <div class="fan-card-top">
+              <div class="fan-top-row">
+                <span class="fan-roll-badge">ROLL 04</span>
+                <span class="fan-icon" aria-hidden="true">⌘</span>
+              </div>
+              <span class="fan-stock">FUJI C400</span>
+              <h3 class="fan-title" data-i18n="fan_fuji_title">Kỹ năng &amp; Công cụ</h3>
+            </div>
+
+            <div class="fan-card-body" aria-hidden="true">
+              <div class="fan-film-frame">
+                <span class="fan-frame-code">EXP 04 · TOOLKIT</span>
+                <span class="fan-frame-metric">BIZ + DATA</span>
+              </div>
+            </div>
+
+            <div class="fan-card-foot">
+              <p class="fan-summary" data-i18n="fan_fuji_desc">
+                Chiến lược · Nghiên cứu thị trường · Phân tích dữ liệu &amp; Song ngữ.
+              </p>
+              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         INTERACTIVE FILM CASSETTE RACK (4 REALISTIC PASTEL FILM CANISTERS)
+         ==================================================================== -->
+    <section class="film-rack-section" id="film-rack">
+      <div class="section-container">
+        <div class="rack-header">
+          <div>
+            <span class="mono-tag accent-tag" data-i18n="rack_kicker">4 CUỘN PHIM · 4 CHƯƠNG HỒ SƠ</span>
+            <h2 class="section-title kinetic-heading">
+              <span class="kinetic-mask">
+                <span class="kinetic-line" data-i18n="rack_title">Chọn 1 cuộn phim và kéo để mở mục</span>
+              </span>
+            </h2>
+            <p class="rack-sub" data-i18n="rack_sub">
+              Nhấn vào cuộn phim bên dưới để nạp vào máy, sau đó kéo dải phim ra (hoặc nhấn vào cuộn phim) để mở nội dung tương ứng.
+            </p>
+          </div>
+          <button type="button" class="expand-all-btn btn-magnetic" id="expand-all-btn" data-magnetic>
+            <span data-i18n="expand_all">Mở cả 4 cuộn phim</span>
+          </button>
+        </div>
+
+        <!-- 4 Realistic 35mm Film Canisters -->
+        <div class="canister-grid" role="tablist" aria-label="Chọn cuộn phim 35mm">
+          <!-- 1. KODAK GOLD 200 -->
+          <button
+            type="button"
+            class="canister-card is-selected"
+            data-film="gold"
+            role="tab"
+            aria-selected="true"
+          >
+            <div class="canister-illustration">
+              <svg viewBox="0 0 176 196" class="cassette-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cap-metal" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#D9D2CB" />
+                    <stop offset="28%" stop-color="#F6F2ED" />
+                    <stop offset="70%" stop-color="#DED7CF" />
+                    <stop offset="100%" stop-color="#BEB5AC" />
+                  </linearGradient>
+                  <linearGradient id="gold-body" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#F1D07A" />
+                    <stop offset="26%" stop-color="#FCEAB0" />
+                    <stop offset="72%" stop-color="#F6DA8B" />
+                    <stop offset="100%" stop-color="#E4BD62" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Film leader tongue emerging from right light-trap slot -->
+                <g class="svg-film-tongue">
+                  <path d="M114 48 L156 48 Q162 48 162 54 L162 96 Q162 101 156 101 L142 101 Q136 101 136 110 L136 146 Q136 152 130 152 L114 152 Z" fill="#C9A882" stroke="#8C6D4F" stroke-width="1.2" />
+                  <!-- Sprocket holes on leader -->
+                  <rect x="124" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="136" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="148" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="124" y="141" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                </g>
+
+                <!-- Top Protruding Spool -->
+                <rect x="48" y="8" width="32" height="17" rx="3" fill="#8C7E75" />
+                <rect x="52" y="10" width="5" height="13" rx="1.5" fill="#B6A89E" opacity="0.6" />
+                <rect x="61" y="10" width="5" height="13" rx="1.5" fill="#B6A89E" opacity="0.6" />
+                <rect x="70" y="10" width="5" height="13" rx="1.5" fill="#B6A89E" opacity="0.6" />
+
+                <!-- Top Crimped Cap -->
+                <rect x="18" y="23" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+
+                <!-- Cylinder Body -->
+                <rect x="20" y="36" width="90" height="132" rx="2" fill="url(#gold-body)" stroke="#D4B05D" stroke-width="1.2" />
+                <!-- Kodak Gold Pastel Coral Accent Band -->
+                <rect x="20" y="58" width="90" height="24" fill="#F19A8A" />
+                <rect x="20" y="132" width="90" height="14" fill="#F5DE9E" opacity="0.7" />
+                <!-- Label Typography -->
+                <text x="65" y="74" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.8" fill="#FFFDF9">KODAK</text>
+                <text x="65" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="17" fill="#5A3D28">GOLD</text>
+                <text x="65" y="125" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="15" fill="#C9644C">200</text>
+                <text x="65" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.8" fill="#6E553D">35MM · 36 EXP</text>
+
+                <!-- Right Light-Trap Velvet Lip -->
+                <rect x="108" y="38" width="7" height="128" rx="2" fill="#6C5B52" />
+
+                <!-- Bottom Crimped Cap -->
+                <rect x="18" y="167" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="canister-meta">
+              <span class="canister-code">01 · KODAK GOLD 200</span>
+              <span class="kinetic-mask">
+                <span class="canister-section kinetic-line" data-i18n="film_gold_title">Học vấn &amp; FTU</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- 2. KODAK ULTRAMAX 400 -->
+          <button
+            type="button"
+            class="canister-card"
+            data-film="ultramax"
+            role="tab"
+            aria-selected="false"
+          >
+            <div class="canister-illustration">
+              <svg viewBox="0 0 176 196" class="cassette-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ultra-body" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#AFCBE9" />
+                    <stop offset="28%" stop-color="#DCEBFA" />
+                    <stop offset="72%" stop-color="#C2DAF3" />
+                    <stop offset="100%" stop-color="#9EBDDF" />
+                  </linearGradient>
+                </defs>
+
+                <g class="svg-film-tongue">
+                  <path d="M114 48 L156 48 Q162 48 162 54 L162 96 Q162 101 156 101 L142 101 Q136 101 136 110 L136 146 Q136 152 130 152 L114 152 Z" fill="#9BB2CA" stroke="#6E849C" stroke-width="1.2" />
+                  <rect x="124" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="136" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="148" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="124" y="141" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                </g>
+
+                <rect x="48" y="8" width="32" height="17" rx="3" fill="#7D8794" />
+                <rect x="52" y="10" width="5" height="13" rx="1.5" fill="#B5C0CD" opacity="0.65" />
+                <rect x="61" y="10" width="5" height="13" rx="1.5" fill="#B5C0CD" opacity="0.65" />
+                <rect x="70" y="10" width="5" height="13" rx="1.5" fill="#B5C0CD" opacity="0.65" />
+
+                <rect x="18" y="23" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+
+                <rect x="20" y="36" width="90" height="132" rx="2" fill="url(#ultra-body)" stroke="#95B5D8" stroke-width="1.2" />
+                <!-- Ultramax Soft Yellow & Coral Stripe -->
+                <rect x="20" y="82" width="90" height="54" fill="#FAF0BC" />
+                <rect x="20" y="56" width="90" height="22" fill="#E99288" />
+                <text x="65" y="71" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.5" letter-spacing="0.8" fill="#FFFDF9">KODAK</text>
+                <text x="65" y="105" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11.2" letter-spacing="0.5" fill="#3B536D">ULTRAMAX</text>
+                <text x="65" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="15.5" fill="#C9645A">400</text>
+                <text x="65" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.8" fill="#465D75">35MM · 36 EXP</text>
+
+                <rect x="108" y="38" width="7" height="128" rx="2" fill="#5D646E" />
+                <rect x="18" y="167" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="canister-meta">
+              <span class="canister-code">02 · ULTRAMAX 400</span>
+              <span class="kinetic-mask">
+                <span class="canister-section kinetic-line" data-i18n="film_ultra_title">Nghiên cứu &amp; Thành tích</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- 3. KODAK COLORPLUS 200 -->
+          <button
+            type="button"
+            class="canister-card"
+            data-film="colorplus"
+            role="tab"
+            aria-selected="false"
+          >
+            <div class="canister-illustration">
+              <svg viewBox="0 0 176 196" class="cassette-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cp-body" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#F1BE9D" />
+                    <stop offset="28%" stop-color="#FCE2CF" />
+                    <stop offset="72%" stop-color="#F6CEB4" />
+                    <stop offset="100%" stop-color="#E5AE8B" />
+                  </linearGradient>
+                </defs>
+
+                <g class="svg-film-tongue">
+                  <path d="M114 48 L156 48 Q162 48 162 54 L162 96 Q162 101 156 101 L142 101 Q136 101 136 110 L136 146 Q136 152 130 152 L114 152 Z" fill="#CFA28E" stroke="#966A58" stroke-width="1.2" />
+                  <rect x="124" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="136" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="148" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="124" y="141" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                </g>
+
+                <rect x="48" y="8" width="32" height="17" rx="3" fill="#927A71" />
+                <rect x="52" y="10" width="5" height="13" rx="1.5" fill="#C4ABA1" opacity="0.65" />
+                <rect x="61" y="10" width="5" height="13" rx="1.5" fill="#C4ABA1" opacity="0.65" />
+                <rect x="70" y="10" width="5" height="13" rx="1.5" fill="#C4ABA1" opacity="0.65" />
+
+                <rect x="18" y="23" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+
+                <rect x="20" y="36" width="90" height="132" rx="2" fill="url(#cp-body)" stroke="#D9A383" stroke-width="1.2" />
+                <!-- ColorPlus Soft Cream & Terracotta Band -->
+                <rect x="20" y="54" width="90" height="20" fill="#DE8F78" />
+                <rect x="20" y="82" width="90" height="58" fill="#FDF5E7" opacity="0.92" />
+                <text x="65" y="68" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="11" letter-spacing="0.8" fill="#FFFDF9">KODAK</text>
+                <text x="65" y="104" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="14.5" fill="#6F4737">ColorPlus</text>
+                <text x="65" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="15.5" fill="#C86D51">200</text>
+                <text x="65" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.8" fill="#704F40">35MM · 36 EXP</text>
+
+                <rect x="108" y="38" width="7" height="128" rx="2" fill="#6B564F" />
+                <rect x="18" y="167" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="canister-meta">
+              <span class="canister-code">03 · COLORPLUS 200</span>
+              <span class="kinetic-mask">
+                <span class="canister-section kinetic-line" data-i18n="film_cp_title">Lãnh đạo &amp; Hoạt động</span>
+              </span>
+            </div>
+          </button>
+
+          <!-- 4. FUJI C400 -->
+          <button
+            type="button"
+            class="canister-card"
+            data-film="fuji"
+            role="tab"
+            aria-selected="false"
+          >
+            <div class="canister-illustration">
+              <svg viewBox="0 0 176 196" class="cassette-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="fuji-body" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0%" stop-color="#A6D4BA" />
+                    <stop offset="28%" stop-color="#D5F0DF" />
+                    <stop offset="72%" stop-color="#BBE2CB" />
+                    <stop offset="100%" stop-color="#92C3A7" />
+                  </linearGradient>
+                </defs>
+
+                <g class="svg-film-tongue">
+                  <path d="M114 48 L156 48 Q162 48 162 54 L162 96 Q162 101 156 101 L142 101 Q136 101 136 110 L136 146 Q136 152 130 152 L114 152 Z" fill="#9BBBA9" stroke="#678976" stroke-width="1.2" />
+                  <rect x="124" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="136" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="148" y="54" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                  <rect x="124" y="141" width="6" height="4.5" rx="1.2" fill="#FBF7F2" />
+                </g>
+
+                <rect x="48" y="8" width="32" height="17" rx="3" fill="#6F8679" />
+                <rect x="52" y="10" width="5" height="13" rx="1.5" fill="#A9C2B3" opacity="0.65" />
+                <rect x="61" y="10" width="5" height="13" rx="1.5" fill="#A9C2B3" opacity="0.65" />
+                <rect x="70" y="10" width="5" height="13" rx="1.5" fill="#A9C2B3" opacity="0.65" />
+
+                <rect x="18" y="23" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+
+                <rect x="20" y="36" width="90" height="132" rx="2" fill="url(#fuji-body)" stroke="#88B99D" stroke-width="1.2" />
+                <!-- Fuji Soft Cream & Rose Accent -->
+                <rect x="20" y="52" width="90" height="22" fill="#7FB898" />
+                <rect x="20" y="82" width="90" height="58" fill="#FAFBF8" opacity="0.94" />
+                <rect x="20" y="136" width="90" height="6" fill="#E68A82" />
+                <text x="65" y="67" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10.2" letter-spacing="0.9" fill="#FFFDF9">FUJIFILM</text>
+                <text x="65" y="105" text-anchor="middle" font-family="Playfair Display, serif" font-weight="700" font-size="15.5" fill="#325944">FUJI</text>
+                <text x="65" y="126" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-weight="600" font-size="15.5" fill="#D46B65">C400</text>
+                <text x="65" y="158" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="7.5" letter-spacing="0.8" fill="#3C5E4B">35MM · 36 EXP</text>
+
+                <rect x="108" y="38" width="7" height="128" rx="2" fill="#51685B" />
+                <rect x="18" y="167" width="94" height="14" rx="5" fill="url(#cap-metal)" stroke="#AFA59B" stroke-width="1.2" />
+              </svg>
+            </div>
+            <div class="canister-meta">
+              <span class="canister-code">04 · FUJI C400</span>
+              <span class="kinetic-mask">
+                <span class="canister-section kinetic-line" data-i18n="film_fuji_title">Kỹ năng &amp; Công cụ</span>
+              </span>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         UNROLL STAGE: PULL FILM FROM CASSETTE TO REVEAL EACH SECTION
+         ==================================================================== -->
+    <section class="film-stage-section" id="film-stage" data-active-film="gold">
+      <div class="section-container">
+        <!-- Interactive Pull Control Bar -->
+        <div class="stage-toolbar">
+          <div class="active-film-badge" id="active-film-badge">
+            <span class="badge-swatch" id="badge-swatch"></span>
+            <span class="mono-tag" id="active-film-name">KODAK GOLD 200</span>
+            <span class="badge-sep">·</span>
+            <span class="badge-state" id="pull-state-label" data-i18n="pull_hint">Kéo tay nắm hoặc nhấn để mở/thu dải phim</span>
+          </div>
+
+          <div class="stage-controls">
+            <button type="button" class="pull-toggle-btn btn-magnetic" id="pull-toggle-btn" data-magnetic>
+              <span id="pull-toggle-text" data-i18n="btn_pull_open">Kéo dải phim ra</span>
+              <span aria-hidden="true">⇄</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Stage Wrapper: Docked Realistic Canister + Unrolling Film Strip -->
+        <div class="unroll-stage is-unrolled" id="unroll-stage">
+          <!-- Left Docked Active Canister -->
+          <div class="docked-canister" id="docked-canister" aria-hidden="true">
+            <div class="docked-spool" id="docked-spool"></div>
+            <div class="docked-cap docked-cap-top"></div>
+            <div class="docked-body">
+              <div class="docked-stripe" id="docked-stripe">KODAK</div>
+              <div class="docked-label" id="docked-label">GOLD 200</div>
+              <div class="docked-sub">35mm · 36 EXP</div>
+            </div>
+            <div class="docked-cap docked-cap-bottom"></div>
+            <div class="docked-slot"></div>
+          </div>
+
+          <!-- Unrolling 35mm Pastel Film Strip -->
+          <div class="unrolled-strip-outer" id="strip-outer">
+            <!-- Draggable Film Leader Pull Handle -->
+            <button
+              type="button"
+              class="film-pull-handle"
+              id="film-pull-handle"
+              aria-label="Kéo dải phim ra hoặc thu lại"
+              title="Kéo sang phải để mở, kéo sang trái để cuộn lại"
+            >
+              <span class="handle-grip">⋮⋮</span>
+              <span class="handle-text" data-i18n="drag_handle">KÉO PHIM</span>
+            </button>
+
+            <div class="film-strip-viewport" id="strip-viewport">
+              <div class="sprocket-row pastel-sprockets" aria-hidden="true"></div>
+
+              <div class="film-panels-container">
+                <!-- ====================================================
+                     PANEL 1: KODAK GOLD 200 — EDUCATION
+                     ==================================================== -->
+                <article class="film-panel is-active" data-film-panel="gold">
+                  <div class="panel-edge-meta">
+                    <span class="mono-tag">KODAK GOLD 200 · EXP 01</span>
+                    <span class="mono-tag">2025 — 2029</span>
+                  </div>
+
+                  <div class="edu-plate-body">
+                    <div class="edu-main">
+                      <span class="edu-badge" data-i18n="edu_honor">
+                        Sinh viên tiêu biểu · Trường Kinh doanh và Sáng tạo Việt - Nhật (VJCBI)
+                      </span>
+                      <h3 class="panel-heading kinetic-heading">
+                        <span class="kinetic-mask">
+                          <span class="kinetic-line" data-i18n="edu_school">Trường Đại học Ngoại thương (FTU)</span>
+                        </span>
+                      </h3>
+                      <p class="edu-degree" data-i18n="edu_degree">
+                        Cử nhân Chương trình Kinh doanh số định hướng nghề nghiệp quốc tế
+                      </p>
+
+                      <div class="coursework-block">
+                        <span class="meta-k" data-i18n="edu_coursework_label">MÔN HỌC TIÊU BIỂU</span>
+                        <div class="canister-tags">
+                          <span class="canister-tag" data-i18n="cw_1">Hệ quản trị cơ sở dữ liệu (Database Management System)</span>
+                          <span class="canister-tag" data-i18n="cw_2">Phân tích kinh doanh (Business Analytics)</span>
+                          <span class="canister-tag" data-i18n="cw_3">Lập trình cho Phân tích Dữ liệu &amp; Tính toán Khoa học</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="edu-gpa-meter" aria-label="GPA 3.82 trên 4.0">
+                      <div class="meter-ring">
+                        <span class="meter-label">GPA</span>
+                        <span class="meter-score">3.82</span>
+                        <span class="meter-max">/ 4.0</span>
+                      </div>
+                      <span class="meter-caption" data-i18n="edu_years">Niên khóa 2025 – 2029</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- ====================================================
+                     PANEL 2: KODAK ULTRAMAX 400 — RESEARCH & ACHIEVEMENTS
+                     ==================================================== -->
+                <article class="film-panel" data-film-panel="ultramax">
+                  <div class="panel-edge-meta">
+                    <span class="mono-tag">KODAK ULTRAMAX 400 · EXP 02</span>
+                    <span class="mono-tag" data-i18n="sec_res_hint">Nhấn vào khung phim để soi chi tiết</span>
+                  </div>
+
+                  <div class="contact-grid">
+                    <!-- Frame 2A -->
+                    <div class="negative-card" data-loupe="ewom" tabindex="0" role="button">
+                      <div class="neg-top">
+                        <span class="neg-code">FRAME 02A</span>
+                        <span class="neg-date">2025 OCT – 2026 MAY</span>
+                      </div>
+                      <div class="neg-visual neg-visual-nlp" aria-hidden="true">
+                        <span class="visual-tag">NLP · PhoBERT</span>
+                        <div class="waveform-bars">
+                          <span></span><span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                      </div>
+                      <span class="neg-role" data-i18n="res1_role">Công bố Nghiên cứu | Đồng tác giả</span>
+                      <h3 class="neg-title" data-i18n="res1_title">Phân tích cảm xúc eWOM thị trường sách TMĐT Việt Nam</h3>
+                      <ul class="neg-bullets">
+                        <li data-i18n="res1_b1">Đồng tác giả bài báo nghiên cứu đã công bố về phân tích cảm xúc truyền miệng điện tử (eWOM) trong thị trường sách TMĐT Việt Nam.</li>
+                        <li data-i18n="res1_b2">Ứng dụng PhoBERT và các kỹ thuật NLP để phân tích dữ liệu do người tiêu dùng tạo ra.</li>
+                      </ul>
+                      <span class="loupe-cue" data-i18n="inspect_frame">Soi khung phim →</span>
+                    </div>
+
+                    <!-- Frame 2B -->
+                    <div class="negative-card" data-loupe="rent" tabindex="0" role="button">
+                      <div class="neg-top">
+                        <span class="neg-code">FRAME 02B</span>
+                        <span class="neg-date">2026 JUNE</span>
+                      </div>
+                      <div class="neg-visual neg-visual-ml" aria-hidden="true">
+                        <span class="visual-tag">PYTHON · ML</span>
+                        <svg class="trend-svg" viewBox="0 0 180 54" fill="none">
+                          <path d="M8 44 C34 40, 48 26, 74 29 C98 32, 114 15, 140 17 C154 18, 164 10, 172 8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+                          <circle cx="74" cy="29" r="3.5" fill="currentColor" />
+                          <circle cx="140" cy="17" r="3.5" fill="currentColor" />
+                        </svg>
+                      </div>
+                      <span class="neg-role" data-i18n="res2_role">Dự án Phân tích Dữ liệu | Đồng trưởng nhóm</span>
+                      <h3 class="neg-title" data-i18n="res2_title">Dự đoán giá thuê căn hộ tại Hoa Kỳ</h3>
+                      <ul class="neg-bullets">
+                        <li data-i18n="res2_b1">Đồng dẫn dắt nhóm 4 thành viên thực hiện dự án cho môn Lập trình cho Phân tích Dữ liệu và Tính toán Khoa học.</li>
+                        <li data-i18n="res2_b2">Ứng dụng Python và Machine Learning để tiền xử lý dữ liệu, xác định yếu tố cốt lõi và xây dựng mô hình dự đoán.</li>
+                      </ul>
+                      <span class="loupe-cue" data-i18n="inspect_frame">Soi khung phim →</span>
+                    </div>
+
+                    <!-- Frame 2C -->
+                    <div class="negative-card" data-loupe="fba" tabindex="0" role="button">
+                      <div class="neg-top">
+                        <span class="neg-code">FRAME 02C</span>
+                        <span class="neg-date">SEASON 6 · TOP 15</span>
+                      </div>
+                      <div class="neg-visual neg-visual-fba" aria-hidden="true">
+                        <span class="visual-tag">FINTECH · CASE</span>
+                        <div class="top-badge-visual">TOP 15</div>
+                      </div>
+                      <span class="neg-role" data-i18n="res3_role">Future Business Analyst Mùa 6 | Top 15</span>
+                      <h3 class="neg-title" data-i18n="res3_title">Giải quyết tình huống Chứng khoán &amp; Fintech</h3>
+                      <ul class="neg-bullets">
+                        <li data-i18n="res3_b1">Đạt Top 15 sau khi vượt qua đánh giá năng lực về phân tích dữ liệu, tài chính và kinh tế.</li>
+                        <li data-i18n="res3_b2">Hoàn thành case study ngành chứng khoán/fintech, phát triển góc nhìn phân tích và đề xuất giải pháp thực tiễn.</li>
+                      </ul>
+                      <span class="loupe-cue" data-i18n="inspect_frame">Soi khung phim →</span>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- ====================================================
+                     PANEL 3: KODAK COLORPLUS 200 — LEADERSHIP & ACTIVITIES
+                     ==================================================== -->
+                <article class="film-panel" data-film-panel="colorplus">
+                  <div class="panel-edge-meta">
+                    <span class="mono-tag">KODAK COLORPLUS 200 · EXP 03</span>
+                    <span class="mono-tag">2023 — 2026</span>
+                  </div>
+
+                  <div class="timeline-slides">
+                    <div class="slide-row">
+                      <div class="slide-stamp">
+                        <span class="stamp-frame">03A</span>
+                        <span class="stamp-year">2025 – 2026</span>
+                      </div>
+                      <div class="slide-content">
+                        <div class="slide-title-row">
+                          <h3>Youth Researcher Club (YRC FTU)</h3>
+                          <span class="role-pill" data-i18n="lead1_role">Thành viên Ban Đối ngoại</span>
+                        </div>
+                        <p data-i18n="lead1_desc">
+                          Điều phối quan hệ đối tác và truyền thông đối ngoại, củng cố kỹ năng quản lý các bên liên quan và làm việc nhóm.
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="slide-row">
+                      <div class="slide-stamp">
+                        <span class="stamp-frame">03B</span>
+                        <span class="stamp-year">2023 – 2025</span>
+                      </div>
+                      <div class="slide-content">
+                        <div class="slide-title-row">
+                          <h3>CNH Next Gen Club</h3>
+                          <span class="role-pill" data-i18n="lead2_role">Đồng sáng lập (Co-Founder)</span>
+                        </div>
+                        <p data-i18n="lead2_desc">
+                          Đồng sáng lập và phát triển câu lạc bộ học sinh, điều phối đội ngũ 50 thành viên và tổ chức các sáng kiến thu hút hơn 1,000 người tham gia.
+                        </p>
+                        <div class="impact-metrics">
+                          <span class="metric-chip" data-i18n="lead2_m1">Đội ngũ 50 thành viên</span>
+                          <span class="metric-chip" data-i18n="lead2_m2">1,000+ người tham gia</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <!-- ====================================================
+                     PANEL 4: FUJI C400 — SKILLS ONLY
+                     ==================================================== -->
+                <article class="film-panel" data-film-panel="fuji">
+                  <div class="panel-edge-meta">
+                    <span class="mono-tag">FUJI C400 · EXP 04</span>
+                    <span class="mono-tag" data-i18n="fuji_tag">KỸ NĂNG &amp; CÔNG CỤ</span>
+                  </div>
+
+                  <div class="gear-grid">
+                    <div class="gear-card">
+                      <div class="gear-head">
+                        <span class="gear-index">01</span>
+                        <h3 data-i18n="skill_biz_title">Kinh doanh</h3>
+                      </div>
+                      <div class="gear-tags">
+                        <span class="gear-tag" data-i18n="sk_b1">Chiến lược (Strategy)</span>
+                        <span class="gear-tag" data-i18n="sk_b2">Nghiên cứu thị trường</span>
+                        <span class="gear-tag" data-i18n="sk_b3">Thấu hiểu người tiêu dùng</span>
+                      </div>
+                    </div>
+
+                    <div class="gear-card">
+                      <div class="gear-head">
+                        <span class="gear-index">02</span>
+                        <h3 data-i18n="skill_tech_title">Kỹ thuật &amp; Công cụ</h3>
+                      </div>
+                      <div class="gear-tags">
+                        <span class="gear-tag">Excel</span>
+                        <span class="gear-tag">Google Sheets</span>
+                        <span class="gear-tag">PowerPoint</span>
+                        <span class="gear-tag">Canva</span>
+                        <span class="gear-tag">Word</span>
+                        <span class="gear-tag">Google Document</span>
+                      </div>
+                    </div>
+
+                    <div class="gear-card">
+                      <div class="gear-head">
+                        <span class="gear-index">03</span>
+                        <h3 data-i18n="skill_lang_title">Ngôn ngữ</h3>
+                      </div>
+                      <div class="gear-tags">
+                        <span class="gear-tag" data-i18n="sk_l1">Tiếng Anh</span>
+                        <span class="gear-tag" data-i18n="sk_l2">Tiếng Việt</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div class="sprocket-row pastel-sprockets" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Optional Expand-All View (hidden unless toggled) -->
+        <div class="all-rolls-container" id="all-rolls-container" hidden></div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         DEDICATED CONTACT SECTION AT BOTTOM OF PAGE
+         ==================================================================== -->
+    <section class="contact-section" id="contact">
+      <div class="section-container">
+        <div class="contact-envelope">
+          <div class="contact-envelope-top">
+            <span class="mono-tag accent-tag" data-i18n="contact_kicker">LIÊN HỆ · END OF ROLL</span>
+            <span class="mono-tag">35MM · HANOI</span>
+          </div>
+
+          <h2 class="section-title kinetic-heading">
+            <span class="kinetic-mask">
+              <span class="kinetic-line" data-i18n="contact_title">Kết nối &amp; đồng hành cùng dự án mới</span>
+            </span>
+          </h2>
+          <p class="contact-sub" data-i18n="contact_sub">
+            Sẵn sàng cho các cơ hội thực tập và hợp tác trong lĩnh vực Kinh doanh số, Phân tích dữ liệu, Nghiên cứu thị trường và Chiến lược.
+          </p>
+
+          <div class="contact-channels">
+            <button type="button" class="channel-box" data-copy="uyenphuongg710@gmail.com">
+              <span class="channel-k">EMAIL</span>
+              <span class="channel-v">uyenphuongg710@gmail.com</span>
+              <span class="channel-action" data-i18n="copy_action">Nhấn để sao chép</span>
+            </button>
+
+            <button type="button" class="channel-box" data-copy="+849123456789">
+              <span class="channel-k" data-i18n="phone_label">ĐIỆN THOẠI</span>
+              <span class="channel-v">+849123456789</span>
+              <span class="channel-action" data-i18n="copy_action">Nhấn để sao chép</span>
+            </button>
+
+            <a
+              href="https://www.linkedin.com/in/phuongnpu"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="channel-box"
+            >
+              <span class="channel-k">LINKEDIN</span>
+              <span class="channel-v">linkedin.com/in/phuongnpu</span>
+              <span class="channel-action" data-i18n="open_action">Mở hồ sơ ↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pastel-footer">
+    <div class="section-container footer-inner">
+      <span>© 2026 Nguyễn Phạm Uyên Phương · Pastel 35mm Portfolio</span>
+      <button type="button" class="rewind-btn btn-magnetic" id="rewind-btn" data-magnetic>
+        <span>↺</span>
+        <span data-i18n="rewind_roll">Tua lại đầu trang</span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- PORTRAIT PRINT ZOOM LIGHTBOX MODAL -->
+  <div class="loupe-backdrop" id="photo-zoom-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Phóng to ảnh chân dung">
+    <div class="photo-zoom-dialog">
+      <div class="photo-zoom-top">
+        <span class="mono-tag" id="zoom-frame-label">OLYMPUS μ[mju:]-II · FRAME 01</span>
+        <button type="button" class="loupe-close" id="zoom-close" aria-label="Đóng ảnh phóng to">✕</button>
+      </div>
+      <div class="photo-zoom-frame">
+        <img id="zoom-img" alt="Ảnh chân dung phóng to của Nguyễn Phạm Uyên Phương" />
+        <div class="zoom-fallback-view" id="zoom-fallback-view">
+          <p data-i18n="zoom_no_photo">Chưa có ảnh chân dung. Chọn ảnh từ máy để xem phóng to:</p>
+          <label class="btn-shutter zoom-upload-btn" for="portrait-upload" data-i18n="portrait_upload">Chọn ảnh của bạn</label>
+        </div>
+        <span class="film-date-imprint zoom-date" aria-hidden="true">'26 06</span>
+      </div>
+      <div class="photo-zoom-foot">
+        <span>Nguyễn Phạm Uyên Phương · FTU</span>
+        <label class="zoom-swap-link" for="portrait-upload" data-i18n="swap_photo">Đổi ảnh khác</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHT-TABLE LOUPE MODAL -->
+  <div class="loupe-backdrop" id="loupe-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="loupe-title">
+    <div class="loupe-dialog">
+      <div class="loupe-header">
+        <span class="mono-tag" id="loupe-code">FRAME 02A</span>
+        <button type="button" class="loupe-close" id="loupe-close" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+      <div class="loupe-body">
+        <span class="loupe-date" id="loupe-date">2025 OCT – 2026 MAY</span>
+        <span class="loupe-role" id="loupe-role">Role</span>
+        <h3 class="loupe-title" id="loupe-title">Title</h3>
+        <p class="loupe-summary" id="loupe-summary"></p>
+        <ul class="loupe-points" id="loupe-points"></ul>
+        <div class="loupe-tags" id="loupe-tags"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Copy Toast -->
+  <div class="film-toast" id="film-toast" role="status" aria-live="polite"></div>
+
+  <!-- Motion Libraries: Lenis + GSAP + ScrollTrigger -->
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
