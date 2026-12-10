@@ -86,6 +86,12 @@
   <main>
     <!-- HERO: Interactive Pastel Olympus mju Camera Opening -->
     <section class="hero-viewfinder" id="hero">
+      <div class="hero-photo-backdrop" aria-hidden="true">
+        <div class="hero-photo-img"></div>
+        <div class="hero-photo-flare"></div>
+        <div class="hero-photo-veil"></div>
+      </div>
+
       <div class="viewfinder-shell mju-stage-shell">
         <span class="vf-corner vf-tl" aria-hidden="true"></span>
         <span class="vf-corner vf-tr" aria-hidden="true"></span>
@@ -131,7 +137,7 @@
             </p>
 
             <div class="hero-actions">
-              <a href="#fanned-index" class="btn-shutter btn-link-film btn-magnetic" data-magnetic>
+              <a href="#film-rack" class="btn-shutter btn-link-film btn-magnetic" data-magnetic>
                 <span class="shutter-ring" aria-hidden="true"></span>
                 <span data-i18n="hero_cta_primary">Hồ sơ chi tiết</span>
               </a>
@@ -262,126 +268,144 @@
     </section>
 
     <!-- ====================================================================
-         FANNED CARD DECK: INTERACTIVE VISUAL INDEX (4 PASTEL FILM CARDS)
+         PINNED HORIZONTAL HIGHLIGHTS SHOWCASE (LANDO NORRIS STYLE)
          ==================================================================== -->
-    <section class="fanned-index-section" id="fanned-index" aria-label="Mục lục trực quan 4 cuộn phim">
-      <div class="section-container">
-        <div class="fanned-header">
-          <span class="mono-tag accent-tag" data-i18n="fan_kicker">MỤC LỤC TRỰC QUAN · 4 FILM DECK</span>
-          <h2 class="section-title kinetic-heading">
-            <span class="kinetic-mask">
-              <span class="kinetic-line" data-i18n="fan_heading">Khám phá hồ sơ qua 4 cuộn phim 35mm</span>
-            </span>
-          </h2>
-          <p class="fanned-sub" data-i18n="fan_sub">
-            Di chuột qua từng thẻ để xem nhanh trọng tâm, hoặc nhấn chọn để cuộn thẳng tới phần chi tiết bên dưới.
-          </p>
+    <section class="highlights-showcase-section" id="highlights-showcase" aria-label="Tủ trưng bày Khoảnh khắc &amp; Dấu ấn Nổi bật">
+      <div class="topo-contour-bg" aria-hidden="true"></div>
+
+      <div class="horizontal-pin-viewport" id="horizontal-viewport">
+        <div class="horizontal-track" id="horizontal-track">
+          <!-- Intro + Editorial Quote at the Start of the Showcase -->
+          <div class="gallery-intro-slide">
+            <span class="mono-tag accent-tag" data-i18n="hl_kicker">VISUAL HIGHLIGHTS · 35MM ARCHIVE</span>
+            <h2 class="section-title kinetic-heading">
+              <span class="kinetic-mask">
+                <span class="kinetic-line" data-i18n="hl_heading">Khoảnh khắc &amp; Dấu ấn Nổi bật</span>
+              </span>
+            </h2>
+            <blockquote class="editorial-quote" data-i18n="gallery_quote">
+              “Mỗi khung hình là một lát cắt của dữ liệu, tư duy chiến lược và những dấu ấn tuổi trẻ được lưu giữ cẩn trọng.”
+            </blockquote>
+            <p class="fanned-sub" data-i18n="hl_sub">
+              Cuộn chuột để lướt ngang qua những khoảnh khắc hoạt động, thành tích và dự án thực tế từ phải sang trái.
+            </p>
+            <div class="scroll-cue-pill">
+              <span class="cue-dot" aria-hidden="true"></span>
+              <span data-i18n="gallery_cue">LĂN CHUỘT ĐỂ TRÔI NGANG →</span>
+            </div>
+          </div>
+
+          <!-- 4 Asymmetric Staggered Photo Frames -->
+          <div class="highlights-deck" id="highlights-deck">
+            <!-- FRAME 1 -->
+            <figure class="highlight-frame" data-frame-index="0">
+              <figcaption class="highlight-meta-tag">FTU HANOI · GPA 3.82/4.0</figcaption>
+              <div class="highlight-media-box">
+                <img
+                  src="highlight-1.jpg"
+                  alt="Hành trình Kinh doanh số &amp; Phân tích dữ liệu tại Đại học Ngoại thương"
+                  class="highlight-img"
+                  loading="lazy"
+                  onerror="this.closest('.highlight-media-box').classList.add('is-fallback'); this.hidden = true;"
+                />
+                <div class="highlight-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="8" y="16" width="48" height="34" rx="6" />
+                    <circle cx="32" cy="33" r="10" />
+                    <circle cx="32" cy="33" r="4" />
+                    <path d="M22 16l3-5h14l3 5" />
+                  </svg>
+                  <span class="fallback-tag">35MM · FRAME 01</span>
+                </div>
+              </div>
+              <p class="highlight-caption" data-i18n="hl_1_cap">
+                Hành trình Kinh doanh số &amp; Phân tích dữ liệu tại Đại học Ngoại thương.
+              </p>
+            </figure>
+
+            <!-- FRAME 2 -->
+            <figure class="highlight-frame" data-frame-index="1">
+              <figcaption class="highlight-meta-tag">TOP 15 · FUTURE BUSINESS ANALYST</figcaption>
+              <div class="highlight-media-box">
+                <img
+                  src="highlight-2.jpg"
+                  alt="Dấu ấn cuộc thi phân tích kinh doanh &amp; giải quyết bài toán dữ liệu thực tế"
+                  class="highlight-img"
+                  loading="lazy"
+                  onerror="this.closest('.highlight-media-box').classList.add('is-fallback'); this.hidden = true;"
+                />
+                <div class="highlight-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="10" y="12" width="44" height="40" rx="5" />
+                    <path d="M10 22h44M10 42h44M20 12v10M32 12v10M44 12v10M20 42v10M32 42v10M44 42v10" />
+                    <circle cx="32" cy="32" r="5" />
+                  </svg>
+                  <span class="fallback-tag">35MM · FRAME 02</span>
+                </div>
+              </div>
+              <p class="highlight-caption" data-i18n="hl_2_cap">
+                Dấu ấn cuộc thi phân tích kinh doanh &amp; giải quyết bài toán dữ liệu thực tế.
+              </p>
+            </figure>
+
+            <!-- FRAME 3 -->
+            <figure class="highlight-frame" data-frame-index="2">
+              <figcaption class="highlight-meta-tag">YRC FTU &amp; CNH NEXT GEN</figcaption>
+              <div class="highlight-media-box">
+                <img
+                  src="highlight-3.jpg"
+                  alt="Hoạt động đối ngoại và dẫn dắt cộng đồng 50+ thành viên, tiếp cận 1.000+ sinh viên"
+                  class="highlight-img"
+                  loading="lazy"
+                  onerror="this.closest('.highlight-media-box').classList.add('is-fallback'); this.hidden = true;"
+                />
+                <div class="highlight-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="8" y="16" width="48" height="34" rx="6" />
+                    <circle cx="32" cy="33" r="10" />
+                    <path d="M22 16l3-5h14l3 5" />
+                    <circle cx="47" cy="24" r="2" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span class="fallback-tag">35MM · FRAME 03</span>
+                </div>
+              </div>
+              <p class="highlight-caption" data-i18n="hl_3_cap">
+                Hoạt động đối ngoại và dẫn dắt cộng đồng 50+ thành viên, tiếp cận 1.000+ sinh viên.
+              </p>
+            </figure>
+
+            <!-- FRAME 4 -->
+            <figure class="highlight-frame" data-frame-index="3">
+              <figcaption class="highlight-meta-tag">NLP &amp; MACHINE LEARNING</figcaption>
+              <div class="highlight-media-box">
+                <img
+                  src="highlight-4.jpg"
+                  alt="Nghiên cứu eWOM với mô hình PhoBERT và dự báo giá thuê căn hộ Mỹ bằng Python"
+                  class="highlight-img"
+                  loading="lazy"
+                  onerror="this.closest('.highlight-media-box').classList.add('is-fallback'); this.hidden = true;"
+                />
+                <div class="highlight-fallback" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="32" cy="32" r="22" />
+                    <circle cx="32" cy="32" r="11" />
+                    <path d="M32 10l6 14M52 24l-14 6M44 51l-6-14M12 40l14-6" />
+                  </svg>
+                  <span class="fallback-tag">35MM · FRAME 04</span>
+                </div>
+              </div>
+              <p class="highlight-caption" data-i18n="hl_4_cap">
+                Nghiên cứu eWOM với mô hình PhoBERT và dự báo giá thuê căn hộ Mỹ bằng Python.
+              </p>
+            </figure>
+          </div>
         </div>
 
-        <div class="fan-deck" id="fanned-deck" role="navigation" aria-label="Chọn nhanh 4 chương hồ sơ">
-          <!-- ROLL 01: GOLD 200 -->
-          <button type="button" class="fan-card is-selected" data-film="gold" data-fan-index="0">
-            <div class="fan-card-top">
-              <div class="fan-top-row">
-                <span class="fan-roll-badge">ROLL 01</span>
-                <span class="fan-icon" aria-hidden="true">◎</span>
-              </div>
-              <span class="fan-stock">KODAK GOLD 200</span>
-              <h3 class="fan-title" data-i18n="fan_gold_title">Học vấn &amp; Nền tảng</h3>
-            </div>
-
-            <div class="fan-card-body" aria-hidden="true">
-              <div class="fan-film-frame">
-                <span class="fan-frame-code">EXP 01 · FTU</span>
-                <span class="fan-frame-metric">3.82</span>
-              </div>
-            </div>
-
-            <div class="fan-card-foot">
-              <p class="fan-summary" data-i18n="fan_gold_desc">
-                GPA 3.82/4.0 · Trường Kinh doanh và Sáng tạo Việt - Nhật (VJCBI).
-              </p>
-              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
-            </div>
-          </button>
-
-          <!-- ROLL 02: ULTRAMAX 400 -->
-          <button type="button" class="fan-card" data-film="ultramax" data-fan-index="1">
-            <div class="fan-card-top">
-              <div class="fan-top-row">
-                <span class="fan-roll-badge">ROLL 02</span>
-                <span class="fan-icon" aria-hidden="true">◈</span>
-              </div>
-              <span class="fan-stock">ULTRAMAX 400</span>
-              <h3 class="fan-title" data-i18n="fan_ultra_title">Nghiên cứu &amp; Dự án</h3>
-            </div>
-
-            <div class="fan-card-body" aria-hidden="true">
-              <div class="fan-film-frame">
-                <span class="fan-frame-code">EXP 02 · NLP &amp; ML</span>
-                <span class="fan-frame-metric">TOP 15</span>
-              </div>
-            </div>
-
-            <div class="fan-card-foot">
-              <p class="fan-summary" data-i18n="fan_ultra_desc">
-                eWOM PhoBERT · Dự báo giá thuê ML · Top 15 Future Business Analyst.
-              </p>
-              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
-            </div>
-          </button>
-
-          <!-- ROLL 03: COLORPLUS 200 -->
-          <button type="button" class="fan-card" data-film="colorplus" data-fan-index="2">
-            <div class="fan-card-top">
-              <div class="fan-top-row">
-                <span class="fan-roll-badge">ROLL 03</span>
-                <span class="fan-icon" aria-hidden="true">✦</span>
-              </div>
-              <span class="fan-stock">COLORPLUS 200</span>
-              <h3 class="fan-title" data-i18n="fan_cp_title">Hoạt động &amp; Lãnh đạo</h3>
-            </div>
-
-            <div class="fan-card-body" aria-hidden="true">
-              <div class="fan-film-frame">
-                <span class="fan-frame-code">EXP 03 · IMPACT</span>
-                <span class="fan-frame-metric">1,000+</span>
-              </div>
-            </div>
-
-            <div class="fan-card-foot">
-              <p class="fan-summary" data-i18n="fan_cp_desc">
-                Ban Đối ngoại YRC FTU · Co-Founder CNH Next Gen (50 thành viên).
-              </p>
-              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
-            </div>
-          </button>
-
-          <!-- ROLL 04: FUJI C400 -->
-          <button type="button" class="fan-card" data-film="fuji" data-fan-index="3">
-            <div class="fan-card-top">
-              <div class="fan-top-row">
-                <span class="fan-roll-badge">ROLL 04</span>
-                <span class="fan-icon" aria-hidden="true">⌘</span>
-              </div>
-              <span class="fan-stock">FUJI C400</span>
-              <h3 class="fan-title" data-i18n="fan_fuji_title">Kỹ năng &amp; Công cụ</h3>
-            </div>
-
-            <div class="fan-card-body" aria-hidden="true">
-              <div class="fan-film-frame">
-                <span class="fan-frame-code">EXP 04 · TOOLKIT</span>
-                <span class="fan-frame-metric">BIZ + DATA</span>
-              </div>
-            </div>
-
-            <div class="fan-card-foot">
-              <p class="fan-summary" data-i18n="fan_fuji_desc">
-                Chiến lược · Nghiên cứu thị trường · Phân tích dữ liệu &amp; Song ngữ.
-              </p>
-              <span class="fan-cta" data-i18n="fan_cta">Xem chi tiết ↓</span>
-            </div>
-          </button>
+        <div class="gallery-progress-bar" aria-hidden="true">
+          <span class="mono-tag gallery-progress-label">35MM HIGHLIGHTS · 01 — 04</span>
+          <div class="gallery-progress-track">
+            <div class="gallery-progress-fill" id="gallery-progress-fill"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -936,6 +960,7 @@
          DEDICATED CONTACT SECTION AT BOTTOM OF PAGE
          ==================================================================== -->
     <section class="contact-section" id="contact">
+      <div class="contact-bg-echo" aria-hidden="true"></div>
       <div class="section-container">
         <div class="contact-envelope">
           <div class="contact-envelope-top">

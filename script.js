@@ -47,19 +47,17 @@
       meta_focus_val: 'eWOM NLP · Dự báo ML · Chiến lược',
       zoom_hint: '🔍 Phóng to',
 
-      fan_kicker: 'MỤC LỤC TRỰC QUAN · 4 FILM DECK',
-      fan_heading: 'Khám phá hồ sơ qua 4 cuộn phim 35mm',
-      fan_sub:
-        'Di chuột qua từng thẻ để xem nhanh trọng tâm, hoặc nhấn chọn để cuộn thẳng tới phần chi tiết bên dưới.',
-      fan_gold_title: 'Học vấn & Nền tảng',
-      fan_gold_desc: 'GPA 3.82/4.0 · Trường Kinh doanh và Sáng tạo Việt - Nhật (VJCBI).',
-      fan_ultra_title: 'Nghiên cứu & Dự án',
-      fan_ultra_desc: 'eWOM PhoBERT · Dự báo giá thuê ML · Top 15 Future Business Analyst.',
-      fan_cp_title: 'Hoạt động & Lãnh đạo',
-      fan_cp_desc: 'Ban Đối ngoại YRC FTU · Co-Founder CNH Next Gen (50 thành viên).',
-      fan_fuji_title: 'Kỹ năng & Công cụ',
-      fan_fuji_desc: 'Chiến lược · Nghiên cứu thị trường · Phân tích dữ liệu & Song ngữ.',
-      fan_cta: 'Xem chi tiết ↓',
+      hl_kicker: 'VISUAL HIGHLIGHTS · 35MM ARCHIVE',
+      hl_heading: 'Khoảnh khắc & Dấu ấn Nổi bật',
+      gallery_quote:
+        '“Mỗi khung hình là một lát cắt của dữ liệu, tư duy chiến lược và những dấu ấn tuổi trẻ được lưu giữ cẩn trọng.”',
+      hl_sub:
+        'Cuộn chuột để lướt ngang qua những khoảnh khắc hoạt động, thành tích và dự án thực tế từ phải sang trái.',
+      gallery_cue: 'LĂN CHUỘT ĐỂ TRÔI NGANG →',
+      hl_1_cap: 'Hành trình Kinh doanh số & Phân tích dữ liệu tại Đại học Ngoại thương.',
+      hl_2_cap: 'Dấu ấn cuộc thi phân tích kinh doanh & giải quyết bài toán dữ liệu thực tế.',
+      hl_3_cap: 'Hoạt động đối ngoại và dẫn dắt cộng đồng 50+ thành viên, tiếp cận 1.000+ sinh viên.',
+      hl_4_cap: 'Nghiên cứu eWOM với mô hình PhoBERT và dự báo giá thuê căn hộ Mỹ bằng Python.',
 
       rack_kicker: '4 CUỘN PHIM · 4 CHƯƠNG HỒ SƠ',
       rack_title: 'Chọn 1 cuộn phim và kéo để mở mục',
@@ -152,19 +150,17 @@
       meta_focus_val: 'eWOM NLP · ML Prediction · Strategy',
       zoom_hint: '🔍 Zoom in',
 
-      fan_kicker: 'VISUAL INDEX · 4 FILM DECK',
-      fan_heading: 'Explore the portfolio across 4 35mm rolls',
-      fan_sub:
-        'Hover any card for a quick snapshot, or click to glide directly to its detailed section below.',
-      fan_gold_title: 'Education & Foundation',
-      fan_gold_desc: 'GPA 3.82/4.0 · Vietnam-Japan College of Business and Innovation (VJCBI).',
-      fan_ultra_title: 'Research & Projects',
-      fan_ultra_desc: 'eWOM PhoBERT · US Rent ML Prediction · Top 15 Future Business Analyst.',
-      fan_cp_title: 'Leadership & Impact',
-      fan_cp_desc: 'YRC FTU External Relations · Co-Founder CNH Next Gen (50 members).',
-      fan_fuji_title: 'Skills & Toolkit',
-      fan_fuji_desc: 'Strategy · Market Research · Data Tools & Bilingual Communication.',
-      fan_cta: 'View details ↓',
+      hl_kicker: 'VISUAL HIGHLIGHTS · 35MM ARCHIVE',
+      hl_heading: 'Moments & Notable Milestones',
+      gallery_quote:
+        '“Every frame captures a slice of data, strategic thinking, and meaningful milestones carefully developed along the way.”',
+      hl_sub:
+        'Scroll to glide horizontally from right to left across activities, competition highlights, and real-world projects.',
+      gallery_cue: 'SCROLL TO GLIDE HORIZONTALLY →',
+      hl_1_cap: 'Digital Business & Data Analytics journey at Foreign Trade University.',
+      hl_2_cap: 'Top 15 milestone in business analytics & real-world data case solving.',
+      hl_3_cap: 'External relations & co-founding a 50+ member student community reaching 1,000+ peers.',
+      hl_4_cap: 'eWOM sentiment research with PhoBERT and US apartment rent prediction in Python.',
 
       rack_kicker: '4 FILM ROLLS · 4 PORTFOLIO CHAPTERS',
       rack_title: 'Pick a film roll & pull to reveal each section',
@@ -402,7 +398,6 @@
   const langLabel = document.getElementById('lang-label');
   const rollCounter = document.getElementById('roll-counter');
 
-  const fanCards = document.querySelectorAll('.fan-card[data-film]');
   const canisterCards = document.querySelectorAll('.canister-card[data-film]');
   const navFilmBtns = document.querySelectorAll('.nav-film-btn[data-select-film]');
   const jumpFilmBtns = document.querySelectorAll('[data-jump-film]');
@@ -463,6 +458,7 @@
 
     updatePullLabels();
     if (isAllExpanded) renderAllRolls();
+    refreshScrollTriggers();
   }
 
   langBtn?.addEventListener('click', () => {
@@ -500,25 +496,8 @@
     activeFilm = filmKey;
     const info = FILMS[filmKey];
 
-    // Update fanned deck cards, canister cards & nav buttons
-    fanCards.forEach((card) => {
-      card.classList.toggle('is-selected', card.getAttribute('data-film') === filmKey);
-    });
-
-    fanCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const filmKey = card.getAttribute('data-film');
-      if (!filmKey) return;
-      if (filmKey === activeFilm && !isAllExpanded) {
-        setUnrolledState(true);
-        scrollToTarget('#film-stage', -78);
-      } else {
-        activateFilm(filmKey, { animateUnroll: true, scrollIntoStage: true });
-      }
-    });
-  });
-
-  canisterCards.forEach((card) => {
+    // Update canister cards & nav buttons
+    canisterCards.forEach((card) => {
       const match = card.getAttribute('data-film') === filmKey;
       card.classList.toggle('is-selected', match);
       card.setAttribute('aria-selected', match ? 'true' : 'false');
@@ -563,19 +542,6 @@
       if (target) scrollToTarget(target, -78);
     }
   }
-
-  fanCards.forEach((card) => {
-    card.addEventListener('click', () => {
-      const filmKey = card.getAttribute('data-film');
-      if (!filmKey) return;
-      if (filmKey === activeFilm && !isAllExpanded) {
-        setUnrolledState(true);
-        scrollToTarget('#film-stage', -78);
-      } else {
-        activateFilm(filmKey, { animateUnroll: true, scrollIntoStage: true });
-      }
-    });
-  });
 
   canisterCards.forEach((card) => {
     card.addEventListener('click', () => {
@@ -1037,13 +1003,23 @@
     const isMobileViewport = window.matchMedia('(max-width: 900px)').matches;
     const hasGsap = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
 
+    // Top-plate subtle frosted elevation on scroll
+    const topPlate = document.getElementById('top-plate');
+    if (topPlate) {
+      const syncTopPlate = () => {
+        topPlate.classList.toggle('is-scrolled', window.scrollY > 18);
+      };
+      syncTopPlate();
+      window.addEventListener('scroll', syncTopPlate, { passive: true });
+    }
+
     // 11A. Lenis Smooth Inertia Scroll (Desktop non-reduced-motion)
     if (typeof Lenis !== 'undefined' && !prefersReducedMotion && !isMobileViewport && isFinePointer) {
       lenis = new Lenis({
-        duration: 1.25,
+        duration: 1.32,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
-        wheelMultiplier: 0.92,
+        wheelMultiplier: 0.88,
       });
 
       if (hasGsap) {
@@ -1130,6 +1106,29 @@
           });
         });
 
+        // Hero sunlit meadow backdrop depth parallax (separate from img breathing transform)
+        gsap.to('.hero-photo-backdrop', {
+          yPercent: 10,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.35,
+          },
+        });
+        gsap.to('.hero-photo-flare', {
+          opacity: 0.45,
+          yPercent: -6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.35,
+          },
+        });
+
         // Differential vertical parallax between intro column & Olympus mju showcase
         gsap.to('.hero-copy', {
           y: -18,
@@ -1151,6 +1150,22 @@
             scrub: 1.2,
           },
         });
+
+        // Soft botanical echo parallax at bottom Contact section
+        gsap.fromTo(
+          '.contact-bg-echo',
+          { yPercent: -8 },
+          {
+            yPercent: 8,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#contact',
+              start: 'top bottom',
+              end: 'bottom bottom',
+              scrub: 1.4,
+            },
+          }
+        );
 
         // Bokeh & ambient pastel aura parallax
         gsap.to('.bokeh-orb.b1, .bokeh-orb.b3', {
@@ -1180,8 +1195,9 @@
           scrollTrigger: { trigger: 'main', start: 'top top', end: 'bottom bottom', scrub: 1.8 },
         });
 
-        // Section kinetic heading mask reveals
+        // Section kinetic heading mask reveals (outside pinned gallery, which reveals immediately)
         document.querySelectorAll('.kinetic-heading').forEach((heading) => {
+          if (heading.closest('#highlights-showcase')) return;
           const lines = heading.querySelectorAll('.kinetic-line');
           if (!lines.length) return;
           gsap.from(lines, {
@@ -1196,39 +1212,6 @@
               once: true,
             },
           });
-        });
-
-        // Fanned Card Deck: starts clustered in the center, fans outward cleanly on scroll
-        const fanClusterOffsets = [245, 82, -82, -245];
-        const fanRestY = [14, -14, -14, 14];
-        const fanRestRot = [-8, -3, 3, 8];
-        document.querySelectorAll('#fanned-deck .fan-card').forEach((card, idx) => {
-          gsap.fromTo(
-            card,
-            {
-              x: fanClusterOffsets[idx] ?? 0,
-              y: 48,
-              rotation: 0,
-              scale: 0.88,
-              opacity: 0,
-            },
-            {
-              x: 0,
-              y: fanRestY[idx] ?? 0,
-              rotation: fanRestRot[idx] ?? 0,
-              scale: 1,
-              opacity: 1,
-              duration: 1.0,
-              delay: idx * 0.085,
-              ease: 'power3.out',
-              clearProps: 'transform,opacity',
-              scrollTrigger: {
-                trigger: '#fanned-deck',
-                start: 'top 84%',
-                once: true,
-              },
-            }
-          );
         });
 
         // Staggered Film Roll Reveal (pulls out sequentially with subtle tilt like 35mm strips)
@@ -1395,19 +1378,86 @@
         });
       });
 
-      // Mobile / Tablet: lightweight clean fade-up reveals without heavy parallax
-      mm.add('(max-width: 900px)', () => {
-        gsap.from('#fanned-deck .fan-card', {
+      // Pinned Horizontal Visual Highlights Showcase (Desktop & Tablet >= 769px)
+      mm.add('(min-width: 769px)', () => {
+        const gallerySection = document.getElementById('highlights-showcase');
+        const viewport = document.getElementById('horizontal-viewport');
+        const track = document.getElementById('horizontal-track');
+        const progressFill = document.getElementById('gallery-progress-fill');
+        const contourBg = gallerySection?.querySelector('.topo-contour-bg');
+
+        if (!gallerySection || !viewport || !track) return;
+
+        const getScrollDistance = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+        const horizontalTween = gsap.to(track, {
+          x: () => -getScrollDistance(),
+          ease: 'none',
+          scrollTrigger: {
+            trigger: gallerySection,
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+            start: 'top top',
+            end: () => `+=${Math.max(400, getScrollDistance())}`,
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              if (progressFill) {
+                progressFill.style.transform = `scaleX(${self.progress.toFixed(4)})`;
+              }
+            },
+          },
+        });
+
+        if (contourBg) {
+          gsap.to(contourBg, {
+            xPercent: -6,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: gallerySection,
+              start: 'top top',
+              end: () => `+=${Math.max(400, getScrollDistance())}`,
+              scrub: 1.2,
+              invalidateOnRefresh: true,
+            },
+          });
+        }
+
+        // Subtle frame entrance synced with horizontal scroll (opacity-only to preserve CSS stagger)
+        document.querySelectorAll('#highlights-deck .highlight-frame').forEach((frame) => {
+          gsap.from(frame, {
+            opacity: 0.35,
+            duration: 0.65,
+            ease: 'power2.out',
+            clearProps: 'opacity',
+            scrollTrigger: {
+              trigger: frame,
+              containerAnimation: horizontalTween,
+              start: 'left 94%',
+              once: true,
+            },
+          });
+        });
+      });
+
+      // Mobile (<= 768px): vertical stacked photo highlights with simple fade-up reveal
+      mm.add('(max-width: 768px)', () => {
+        gsap.from('#highlights-deck .highlight-frame', {
           y: 22,
           opacity: 0,
           duration: 0.6,
-          stagger: 0.07,
+          stagger: 0.08,
           ease: 'power2.out',
           clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: '#fanned-deck', start: 'top 90%', once: true },
+          scrollTrigger: { trigger: '#highlights-deck', start: 'top 90%', once: true },
         });
+      });
 
+      // Mobile / Tablet: lightweight clean fade-up reveals without heavy parallax
+      mm.add('(max-width: 900px)', () => {
         document.querySelectorAll('.kinetic-heading .kinetic-line').forEach((line) => {
+          if (line.closest('#highlights-showcase')) return;
           gsap.from(line, {
             yPercent: 105,
             opacity: 0,
@@ -1632,14 +1682,14 @@
         desktopViewportQuery.addEventListener?.('change', syncCapabilities);
 
         const interactiveSelector =
-          'a, button, [role="button"], label, .fan-card, .canister-card, .negative-card, .slide-row, .gear-card, .channel-box, .meta-item';
+          'a, button, [role="button"], label, .canister-card, .negative-card, .slide-row, .gear-card, .channel-box, .meta-item';
 
         document.addEventListener('mouseover', (e) => {
           if (!document.documentElement.classList.contains('has-custom-cursor')) return;
           const target = e.target.closest(interactiveSelector);
           if (!target) return;
 
-          if (target.matches('.fan-card, .canister-card')) {
+          if (target.matches('.canister-card')) {
             cursorWrap.classList.add('is-inspect');
             cursorWrap.classList.remove('is-hovering');
             if (cursorLabel) cursorLabel.textContent = currentLang === 'vi' ? 'XEM CUỘN' : 'VIEW ROLL';
